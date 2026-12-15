@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jofa Aditya Pranata | Portfolio Profesional</title>
+    <meta name="description" content="Portofolio Profesional Jofa Aditya Pranata - Coding, Troubleshooting Komputer, dan Animator dari Kota Blitar.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon Profesional -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"Fira Code"', 'monospace'],
+                    },
+                    colors: {
+                        emerald: {
+                            450: '#10b981',
+                            550: '#059669',
+                            950: '#022c22',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'gradient-x': 'gradient-x 8s ease infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS untuk Estetika Degradasi Hitam-Hijau & Animasi -->
+    <style>
+        /* Variabel Tema Custom */
+        :root {
+            --bg-gradient-dark: radial-gradient(circle at top right, #064e3b 0%, #091310 45%, #030706 100%);
+            --bg-gradient-light: radial-gradient(circle at top right, #d1fae5 0%, #f0fdf4 45%, #f8fafc 100%);
+        }
+
+        body.dark-theme {
+            background: var(--bg-gradient-dark);
+            background-attachment: fixed;
+            color: #f3f4f6;
+        }
+
+        body.light-theme {
+            background: var(--bg-gradient-light);
+            background-attachment: fixed;
+            color: #111827;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .dark .glass-card {
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.08) 0%, rgba(6, 20, 16, 0.75) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .dark .glass-card:hover {
+            border-color: rgba(52, 211, 153, 0.55);
+            box-shadow: 0 12px 40px -5px rgba(16, 185, 129, 0.25);
+            transform: translateY(-6px);
+        }
+
+        html:not(.dark) .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(236, 253, 245, 0.85) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            box-shadow: 0 8px 30px rgba(6, 78, 59, 0.08);
+        }
+
+        html:not(.dark) .glass-card:hover {
+            border-color: rgba(5, 150, 105, 0.6);
+            box-shadow: 0 14px 36px -5px rgba(16, 185, 129, 0.2);
+            transform: translateY(-6px);
+        }
+
+        /* Teks Degradasi Hitam - Hijau / Emerald */
+        .text-gradient-emerald {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        html:not(.dark) .text-gradient-emerald {
+            background: linear-gradient(135deg, #065f46 0%, #059669 55%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Tombol Degradasi Hitam-Hijau */
+        .btn-emerald-gradient {
+            background: linear-gradient(135deg, #064e3b 0%, #059669 50%, #10b981 100%);
+            background-size: 200% auto;
+            transition: all 0.4s ease;
+        }
+
+        .btn-emerald-gradient:hover {
+            background-position: right center;
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Animasi Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Kursor Efek Mengetik */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: #10b981;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #04100d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #064e3b, #10b981);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="dark-theme font-sans antialiased selection:bg-emerald-500 selection:text-white overflow-x-hidden transition-colors duration-500">
+
+    <!-- Latar Belakang Canvas Partikel Interaktif -->
+    <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+    <!-- Toast Notification untuk Salin Kontak / Pesan -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-950 to-emerald-800 text-white border border-emerald-400/40 shadow-2xl">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+            <span id="toast-message" class="text-sm font-medium">Berhasil disalin ke clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Navbar Responsif -->
+    <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+            <nav class="glass-card rounded-2xl px-4 sm:px-6 py-3.5 flex items-center justify-between">
+                <!-- Logo / Inisial -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-black via-emerald-900 to-emerald-500 flex items-center justify-center text-white font-bold text-lg shadow-lg border border-emerald-400/30 group-hover:scale-105 transition-transform">
+                        JA
+                    </div>
+                    <div>
+                        <span class="font-bold text-base sm:text-lg tracking-tight block leading-none">Jofa<span class="text-emerald-500">.dev</span></span>
+                        <span class="text-[11px] text-emerald-500/80 font-mono">Blitar, Indonesia</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center gap-7 text-sm font-medium">
+                    <a href="#beranda" class="nav-link hover:text-emerald-400 transition-colors">Beranda</a>
+                    <a href="#tentang" class="nav-link hover:text-emerald-400 transition-colors">Tentang</a>
+                    <a href="#kemampuan" class="nav-link hover:text-emerald-400 transition-colors">Kemampuan</a>
+                    <a href="#hobi" class="nav-link hover:text-emerald-400 transition-colors">Hobi</a>
+                    <a href="#galeri" class="nav-link hover:text-emerald-400 transition-colors">Galeri</a>
+                    <a href="#kontak" class="nav-link hover:text-emerald-400 transition-colors">Kontak</a>
+                </div>
+
+                <!-- Tombol Aksi Kanan (Theme Toggle & Mobile Menu) -->
+                <div class="flex items-center gap-2.5">
+                    <!-- Toggle Dark / Light Mode -->
+                    <button id="theme-toggle" aria-label="Ubah Tema Gelap atau Terang" class="p-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-500 transition-all duration-300 flex items-center gap-2">
+                        <i id="theme-icon" class="fa-solid fa-sun text-base"></i>
+                        <span id="theme-label" class="text-xs font-semibold hidden sm:inline">Mode Terang</span>
+                    </button>
+
+                    <!-- Tombol Hamburger Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Buka Menu Navigasi" class="md:hidden p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Dropdown Menu Mobile -->
+            <div id="mobile-menu" class="hidden md:hidden mt-2 glass-card rounded-2xl p-4 flex-col gap-3 text-sm font-medium">
+                <a href="#beranda" class="mobile-link px-3 py-2 rounded-xl hover:bg-emerald-500/15 hover:text-emerald-400 transition">Beranda</a>
+                <a href="#tentang" class="mobile-link px-3 py-2 rounded-xl hover:bg-emerald-500/15 hover:text-emerald-400 transition">Tentang Saya</a>
+                <a href="#kemampuan" class="mobile-link px-3 py-2 rounded-xl hover:bg-emerald-500/15 hover:text-emerald-400 transition">Kemampuan</a>
+                <a href="#hobi" class="mobile-link px-3 py-2 rounded-xl hover:bg-emerald-500/15 hover:text-emerald-400 transition">Hobi & Minat</a>
+                <a href="#galeri" class="mobile-link px-3 py-2 rounded-xl hover:bg-emerald-500/15 hover:text-emerald-400 transition">Galeri Karya</a>
+                <a href="#kontak" class="mobile-link px-3 py-2 rounded-xl hover:bg-emerald-500/15 hover:text-emerald-400 transition">Kontak</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+
+        <!-- 1. HERO SECTION -->
+        <section id="beranda" class="min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Kolom Teks Hero -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 text-xs sm:text-sm font-medium animate-fade-in">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        Tersedia untuk Kolaborasi & Proyek Profesional
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Halo, Saya <br>
+                        <span class="text-gradient-emerald">Jofa Aditya Pranata</span>
+                    </h1>
+
+                    <div class="text-xl sm:text-2xl font-semibold font-mono text-emerald-500 h-9">
+                        <span>&gt; </span><span id="typing-text" class="typing-cursor"></span>
+                    </div>
+
+                    <p class="text-base sm:text-lg opacity-80 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Menggabungkan logika pemrograman, ketelitian dalam perbaikan & optimasi sistem komputer, serta kreativitas visual animasi untuk menciptakan solusi digital yang fungsional dan estetis.
+                    </p>
+
+                    <!-- Tombol CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#galeri" class="w-full sm:w-auto btn-emerald-gradient text-white font-semibold px-7 py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-layer-group"></i>
+                            Lihat Galeri Karya
+                        </a>
+                        <a href="https://wa.me/6285606285586?text=Halo%20Jofa%20Aditya%20Pranata,%20saya%20tertarik%20dengan%20portofolio%20Anda." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl border border-emerald-500/40 hover:bg-emerald-500/15 font-semibold flex items-center justify-center gap-2.5 transition-all">
+                            <i class="fa-brands fa-whatsapp text-emerald-500 text-xl"></i>
+                            Hubungi via WhatsApp
+                        </a>
+                    </div>
+
+                    <!-- Info Cepat di Bawah Hero -->
+                    <div class="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto lg:mx-0 text-sm">
+                        <div class="flex items-center justify-center lg:justify-start gap-3 opacity-85">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-500 shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <span>Jalan Ciliwung No. 7, Kota Blitar</span>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start gap-3 opacity-85">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-500 shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <span>085606285586</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Visual / Kartu Profil Interaktif -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md animate-float">
+                        <!-- Efek Glow Degradasi Hijau-Hitam -->
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-black via-emerald-700 to-emerald-400 rounded-3xl blur-2xl opacity-40"></div>
+                        
+                        <div class="relative glass-card rounded-3xl p-6 sm:p-8 overflow-hidden">
+                            <!-- Header Terminal Estetik -->
+                            <div class="flex items-center justify-between pb-5 mb-5 border-b border-emerald-500/20">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <span class="text-xs font-mono text-emerald-500">profile_jofa.json</span>
+                            </div>
+
+                            <!-- Avatar / Ilustrasi Profil -->
+                            <div class="flex flex-col items-center text-center">
+                                <div class="w-28 h-28 rounded-3xl bg-gradient-to-br from-neutral-950 via-emerald-900 to-emerald-500 p-1 shadow-xl mb-4">
+                                    <div class="w-full h-full rounded-[20px] bg-neutral-950 flex items-center justify-center relative overflow-hidden">
+                                        <!-- SVG Avatar Teknologi & Kreatif -->
+                                        <svg class="w-20 h-20 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <h2 class="text-xl font-bold">Jofa Aditya Pranata</h2>
+                                <p class="text-xs font-mono text-emerald-500 mt-1">Coder • PC Troubleshooter • Animator</p>
+                            </div>
+
+                            <!-- Cuplikan Kode Profil -->
+                            <div class="mt-6 p-4 rounded-2xl bg-black/50 dark:bg-black/60 text-emerald-300 font-mono text-xs leading-relaxed border border-emerald-500/20">
+                                <p><span class="text-emerald-500">const</span> profil = {</p>
+                                <p class="pl-4">nama: <span class="text-amber-300">"Jofa Aditya Pranata"</span>,</p>
+                                <p class="pl-4">kota: <span class="text-amber-300">"Kota Blitar"</span>,</p>
+                                <p class="pl-4">keahlian: [<span class="text-emerald-400">"Coding"</span>, <span class="text-emerald-400">"PC Repair"</span>, <span class="text-emerald-400">"Animator"</span>],</p>
+                                <p class="pl-4">minat: [<span class="text-teal-300">"Psikologi"</span>, <span class="text-teal-300">"Bersepeda"</span>]</p>
+                                <p>};</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. TENTANG SAYA (ABOUT) -->
+        <section id="tentang" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-500 font-semibold">Profil Singkat</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Tentang <span class="text-gradient-emerald">Saya</span></h2>
+                    <div class="w-20 h-1.5 bg-gradient-to-r from-black via-emerald-600 to-emerald-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="reveal glass-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <h3 class="text-2xl font-bold">Membangun Solusi Digital, Merawat Perangkat, & Menghidupkan Visual</h3>
+                        <p class="opacity-85 leading-relaxed">
+                            Perkenalkan, saya <strong>Jofa Aditya Pranata</strong>, seorang penggiat teknologi dan kreator visual yang berdomisili di <strong>Jalan Ciliwung No. 7, Kota Blitar</strong>. Saya memiliki ketertarikan mendalam pada bagaimana teknologi bekerja dari sisi perangkat lunak (<em>coding</em>), perangkat keras (<em>troubleshooting komputer</em>), hingga estetika visual bergerak (<em>animasi</em>).
+                        </p>
+                        <p class="opacity-85 leading-relaxed">
+                            Di luar aktivitas teknis, saya senang mempelajari ilmu <strong>psikologi</strong> untuk memahami pola pikir serta interaksi manusia, yang juga membantu saya merancang antarmuka dan karya animasi yang lebih komunikatif. Untuk menjaga keseimbangan dan kebugaran, saya rutin <strong>bersepeda</strong> menjelajahi berbagai sudut Kota Blitar.
+                        </p>
+                    </div>
+
+                    <!-- Kartu Biodata Terstruktur -->
+                    <div class="lg:col-span-5 space-y-3.5">
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-black to-emerald-600 text-white flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs opacity-70 block">Nama Lengkap</span>
+                                <span class="font-bold text-sm sm:text-base">Jofa Aditya Pranata</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-black to-emerald-600 text-white flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs opacity-70 block">Nomor HP / WhatsApp</span>
+                                    <a href="tel:085606285586" class="font-bold text-sm sm:text-base hover:text-emerald-400 transition">085606285586</a>
+                                </div>
+                            </div>
+                            <button onclick="copyText('085606285586', 'Nomor HP berhasil disalin!')" class="p-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-500 transition" title="Salin Nomor HP">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-black to-emerald-600 text-white flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs opacity-70 block">Alamat Rumah</span>
+                                    <span class="font-bold text-sm sm:text-base">Jalan Ciliwung No. 7, Kota Blitar</span>
+                                </div>
+                            </div>
+                            <button onclick="copyText('Jalan Ciliwung No. 7, Kota Blitar', 'Alamat berhasil disalin!')" class="p-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-500 transition" title="Salin Alamat">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. KEMAMPUAN (SKILLS) -->
+        <section id="kemampuan" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-500 font-semibold">Keahlian Utama</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Kemampuan <span class="text-gradient-emerald">Profesional</span></h2>
+                    <p class="opacity-75 mt-3 text-sm sm:text-base">Tiga pilar keahlian utama yang saling melengkapi dalam dunia teknologi informasi dan industri kreatif.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Skill 1: Coding -->
+                    <div class="reveal glass-card rounded-3xl p-7 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neutral-950 via-emerald-900 to-emerald-500 text-white flex items-center justify-center text-2xl shadow-lg mb-6 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Coding & Web Development</h3>
+                            <p class="text-sm opacity-80 leading-relaxed mb-6">
+                                Merancang dan membangun website modern, responsif, dan interaktif menggunakan HTML, CSS, JavaScript, serta logika pemrograman yang bersih dan terstruktur.
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-mono">
+                                <span class="text-emerald-500 font-semibold">HTML / CSS / JS / Git</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-emerald-950/40 overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-emerald-800 to-emerald-400 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 2: Troubleshooting Komputer -->
+                    <div class="reveal glass-card rounded-3xl p-7 flex flex-col justify-between group" style="transition-delay: 100ms;">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neutral-950 via-emerald-900 to-emerald-500 text-white flex items-center justify-center text-2xl shadow-lg mb-6 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Troubleshooting Komputer</h3>
+                            <p class="text-sm opacity-80 leading-relaxed mb-6">
+                                Mendiagnosis dan mengatasi kerusakan perangkat keras (hardware) maupun perangkat lunak (software), instalasi sistem operasi, perakitan PC, serta optimasi performa sistem.
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-mono">
+                                <span class="text-emerald-500 font-semibold">Hardware & Software Repair</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-emerald-950/40 overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-emerald-800 to-emerald-400 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 3: Animator -->
+                    <div class="reveal glass-card rounded-3xl p-7 flex flex-col justify-between group" style="transition-delay: 200ms;">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neutral-950 via-emerald-900 to-emerald-500 text-white flex items-center justify-center text-2xl shadow-lg mb-6 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-film"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Animator & Motion Design</h3>
+                            <p class="text-sm opacity-80 leading-relaxed mb-6">
+                                Menciptakan animasi yang ekspresif, motion graphics, transisi visual dinamis, dan penceritaan visual yang menarik untuk kebutuhan konten digital maupun presentasi.
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-mono">
+                                <span class="text-emerald-500 font-semibold">2D/3D Animation & Motion</span>
+                                <span>88%</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-emerald-950/40 overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-emerald-800 to-emerald-400 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HOBI & MINAT (HOBBIES) -->
+        <section id="hobi" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-500 font-semibold">Sisi Personal</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Hobi & <span class="text-gradient-emerald">Minat</span></h2>
+                    <p class="opacity-75 mt-3 text-sm sm:text-base">Aktivitas yang memperkaya wawasan berpikir dan menjaga energi tetap prima setiap hari.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Hobi 1: Mempelajari Psikologi -->
+                    <div class="reveal glass-card rounded-3xl p-8 flex flex-col sm:flex-row items-start gap-6">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-black via-emerald-900 to-emerald-500 text-white flex items-center justify-center text-3xl shrink-0 shadow-lg">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div class="space-y-2.5">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/15 text-emerald-500">Eksplorasi Pikiran</span>
+                            <h3 class="text-2xl font-bold">Mempelajari Psikologi</h3>
+                            <p class="text-sm opacity-80 leading-relaxed">
+                                Tertarik mendalami perilaku manusia, psikologi kognitif, kecerdasan emosional, dan motivasi. Pemahaman psikologi membantu saya berkomunikasi lebih efektif dengan klien serta merancang pengalaman pengguna (UX) dan alur cerita animasi yang menyentuh audiens.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Hobi 2: Bersepeda -->
+                    <div class="reveal glass-card rounded-3xl p-8 flex flex-col sm:flex-row items-start gap-6" style="transition-delay: 150ms;">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-black via-emerald-900 to-emerald-500 text-white flex items-center justify-center text-3xl shrink-0 shadow-lg">
+                            <i class="fa-solid fa-person-biking"></i>
+                        </div>
+                        <div class="space-y-2.5">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/15 text-emerald-500">Gaya Hidup Aktif</span>
+                            <h3 class="text-2xl font-bold">Bersepeda</h3>
+                            <p class="text-sm opacity-80 leading-relaxed">
+                                Menikmati perjalanan bersepeda santai maupun jarak menengah untuk menjaga kebugaran fisik dan menyegarkan pikiran setelah berjam-jam di depan layar komputer. Bersepeda mengajarkan konsistensi, ketahanan, dan ketenangan dalam menikmati setiap proses.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. GALERI KARYA & AKTIVITAS (GALLERY) -->
+        <section id="galeri" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="reveal text-center max-w-3xl mx-auto mb-10">
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-500 font-semibold">Showcase Visual</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Galeri <span class="text-gradient-emerald">Kemampuan</span></h2>
+                    <p class="opacity-75 mt-3 text-sm sm:text-base">Dokumentasi visual yang merepresentasikan bidang keahlian Coding, Troubleshooting Komputer, dan Animator.</p>
+                </div>
+
+                <!-- Filter Kategori Galeri -->
+                <div class="reveal flex flex-wrap items-center justify-center gap-3 mb-10">
+                    <button class="filter-btn active px-5 py-2.5 rounded-2xl text-sm font-semibold btn-emerald-gradient text-white shadow-md transition" data-filter="all">
+                        Semua Bidang
+                    </button>
+                    <button class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-semibold glass-card hover:border-emerald-400 transition" data-filter="coding">
+                        <i class="fa-solid fa-code mr-1.5 text-emerald-500"></i>Coding
+                    </button>
+                    <button class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-semibold glass-card hover:border-emerald-400 transition" data-filter="troubleshooting">
+                        <i class="fa-solid fa-microchip mr-1.5 text-emerald-500"></i>Troubleshooting Komputer
+                    </button>
+                    <button class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-semibold glass-card hover:border-emerald-400 transition" data-filter="animator">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-emerald-500"></i>Animator
+                    </button>
+                </div>
+
+                <!-- Grid Foto Galeri -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7" id="gallery-grid">
+                    
+                    <!-- Item 1: Coding Web -->
+                    <div class="gallery-item reveal glass-card rounded-3xl overflow-hidden group cursor-pointer" data-category="coding" onclick="openLightbox(this)">
+                        <div class="relative h-60 overflow-hidden bg-neutral-900">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/022c22/34d399?text=Coding+%26+Web+Development'"
+                                 alt="Pengembangan Web dan Coding" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 group-hover:opacity-90 transition"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-mono bg-black/70 text-emerald-400 border border-emerald-500/40 backdrop-blur-md">
+                                Coding
+                            </span>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <h3 class="font-bold text-lg">Pengembangan Aplikasi & Web</h3>
+                                <p class="text-xs text-emerald-300 mt-0.5">Penulisan kode bersih, struktur modern, dan responsif</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Troubleshooting Hardware -->
+                    <div class="gallery-item reveal glass-card rounded-3xl overflow-hidden group cursor-pointer" data-category="troubleshooting" onclick="openLightbox(this)">
+                        <div class="relative h-60 overflow-hidden bg-neutral-900">
+                            <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/022c22/34d399?text=Troubleshooting+Hardware+PC'"
+                                 alt="Troubleshooting Hardware dan Perakitan PC" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 group-hover:opacity-90 transition"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-mono bg-black/70 text-emerald-400 border border-emerald-500/40 backdrop-blur-md">
+                                Troubleshooting
+                            </span>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <h3 class="font-bold text-lg">Diagnosa & Perakitan Hardware PC</h3>
+                                <p class="text-xs text-emerald-300 mt-0.5">Perawatan komponen motherboard, prosesor, dan pendinginan</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Animator & Motion Graphics -->
+                    <div class="gallery-item reveal glass-card rounded-3xl overflow-hidden group cursor-pointer" data-category="animator" onclick="openLightbox(this)">
+                        <div class="relative h-60 overflow-hidden bg-neutral-900">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/022c22/34d399?text=Animator+%26+Motion+Design'"
+                                 alt="Produksi Animasi dan Motion Graphics" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 group-hover:opacity-90 transition"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-mono bg-black/70 text-emerald-400 border border-emerald-500/40 backdrop-blur-md">
+                                Animator
+                            </span>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <h3 class="font-bold text-lg">Animasi & Motion Graphics</h3>
+                                <p class="text-xs text-emerald-300 mt-0.5">Perancangan keyframe, efek visual, dan pergerakan dinamis</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4: Coding Interface & GitHub -->
+                    <div class="gallery-item reveal glass-card rounded-3xl overflow-hidden group cursor-pointer" data-category="coding" onclick="openLightbox(this)">
+                        <div class="relative h-60 overflow-hidden bg-neutral-900">
+                            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/022c22/34d399?text=Algoritma+%26+Logika+Kode'"
+                                 alt="Algoritma dan Logika Pemrograman" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 group-hover:opacity-90 transition"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-mono bg-black/70 text-emerald-400 border border-emerald-500/40 backdrop-blur-md">
+                                Coding
+                            </span>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <h3 class="font-bold text-lg">Arsitektur Kode & Antarmuka UI</h3>
+                                <p class="text-xs text-emerald-300 mt-0.5">Implementasi desain interaktif dan optimasi performa web</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 5: Troubleshooting Sistem & Software -->
+                    <div class="gallery-item reveal glass-card rounded-3xl overflow-hidden group cursor-pointer" data-category="troubleshooting" onclick="openLightbox(this)">
+                        <div class="relative h-60 overflow-hidden bg-neutral-900">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/022c22/34d399?text=Optimasi+Sistem+Komputer'"
+                                 alt="Troubleshooting Sistem dan Sirkuit Komputer" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 group-hover:opacity-90 transition"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-mono bg-black/70 text-emerald-400 border border-emerald-500/40 backdrop-blur-md">
+                                Troubleshooting
+                            </span>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <h3 class="font-bold text-lg">Optimasi Sistem & Pemulihan Data</h3>
+                                <p class="text-xs text-emerald-300 mt-0.5">Penanganan error sistem operasi, driver, dan stabilitas PC</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 6: Animator 3D & Rendering -->
+                    <div class="gallery-item reveal glass-card rounded-3xl overflow-hidden group cursor-pointer" data-category="animator" onclick="openLightbox(this)">
+                        <div class="relative h-60 overflow-hidden bg-neutral-900">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/022c22/34d399?text=Visual+3D+%26+Animasi+Kreatif'"
+                                 alt="Visualisasi 3D dan Seni Animasi" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 group-hover:opacity-90 transition"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-mono bg-black/70 text-emerald-400 border border-emerald-500/40 backdrop-blur-md">
+                                Animator
+                            </span>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <h3 class="font-bold text-lg">Eksplorasi Visual & Rendering 3D</h3>
+                                <p class="text-xs text-emerald-300 mt-0.5">Pencahayaan, tekstur estetik, dan simulasi gerak halus</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. KONTAK & FORMULIR WHATSAPP (CONTACT) -->
+        <section id="kontak" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="reveal text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-500 font-semibold">Mari Terhubung</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Hubungi <span class="text-gradient-emerald">Saya</span></h2>
+                    <p class="opacity-75 mt-3 text-sm sm:text-base">Butuh bantuan pembuatan website, servis/troubleshooting komputer, atau proyek animasi? Jangan ragu untuk menghubungi saya.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Kartu Informasi Kontak -->
+                    <div class="reveal lg:col-span-5 glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-6">
+                        <div class="space-y-6">
+                            <h3 class="text-2xl font-bold">Informasi Kontak</h3>
+                            <p class="text-sm opacity-80 leading-relaxed">
+                                Anda dapat menghubungi saya secara langsung melalui nomor WhatsApp/telepon atau berkunjung ke alamat rumah saya di Kota Blitar.
+                            </p>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-user-tie"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm">Nama Lengkap</h4>
+                                        <p class="text-sm opacity-80">Jofa Aditya Pranata</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-phone-volume"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm">Nomor HP / WhatsApp</h4>
+                                        <a href="https://wa.me/6285606285586" target="_blank" rel="noopener noreferrer" class="text-sm text-emerald-500 hover:underline font-medium">
+                                            085606285586
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm">Alamat Rumah</h4>
+                                        <p class="text-sm opacity-80">Jalan Ciliwung No. 7, Kota Blitar, Jawa Timur</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-emerald-500/20">
+                            <a href="https://maps.google.com/?q=Jalan+Ciliwung+No.+7+Kota+Blitar" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-500 text-sm font-semibold flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-map"></i>
+                                Buka Lokasi di Google Maps
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Formulir Kirim Pesan Langsung ke WhatsApp -->
+                    <div class="reveal lg:col-span-7 glass-card rounded-3xl p-7 sm:p-8" style="transition-delay: 150ms;">
+                        <h3 class="text-2xl font-bold mb-2">Kirim Pesan Cepat</h3>
+                        <p class="text-sm opacity-75 mb-6">Isi formulir di bawah ini untuk langsung terhubung ke WhatsApp Jofa Aditya Pranata.</p>
+
+                        <form id="whatsapp-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider mb-2 opacity-80">Nama Anda</label>
+                                    <input type="text" id="sender-name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-2xl bg-black/20 dark:bg-black/40 border border-emerald-500/30 focus:border-emerald-400 focus:outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label for="service-topic" class="block text-xs font-semibold uppercase tracking-wider mb-2 opacity-80">Topik / Kebutuhan</label>
+                                    <select id="service-topic" class="w-full px-4 py-3 rounded-2xl bg-black/20 dark:bg-neutral-900 border border-emerald-500/30 focus:border-emerald-400 focus:outline-none text-sm transition">
+                                        <option value="Pembuatan Website / Coding">Pembuatan Website / Coding</option>
+                                        <option value="Troubleshooting / Servis Komputer">Troubleshooting / Servis Komputer</option>
+                                        <option value="Proyek Animasi / Motion Graphics">Proyek Animasi / Motion Graphics</option>
+                                        <option value="Diskusi & Kolaborasi Umum">Diskusi & Kolaborasi Umum</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider mb-2 opacity-80">Pesan Anda</label>
+                                <textarea id="sender-message" rows="4" required placeholder="Tuliskan detail pesan atau kebutuhan Anda di sini..." class="w-full px-4 py-3 rounded-2xl bg-black/20 dark:bg-black/40 border border-emerald-500/30 focus:border-emerald-400 focus:outline-none text-sm transition"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full btn-emerald-gradient text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg flex items-center justify-center gap-2.5 text-sm sm:text-base">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                Kirim Pesan ke WhatsApp (085606285586)
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-emerald-500/20 mt-12 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm opacity-80">
+            <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-black to-emerald-600 text-white font-bold text-xs flex items-center justify-center">JA</span>
+                <span>&copy; <span id="year"></span> <strong>Jofa Aditya Pranata</strong>. Hak Cipta Dilindungi.</span>
+            </div>
+            <div class="text-xs font-mono text-emerald-500 text-center sm:text-right">
+                Jalan Ciliwung No. 7, Kota Blitar • 085606285586
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL UNTUK GALERI -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4" onclick="closeLightbox(event)">
+        <div class="relative max-w-4xl w-full glass-card rounded-3xl overflow-hidden border border-emerald-500/40" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" aria-label="Tutup Pratinjau" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/70 hover:bg-emerald-600 text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Pratinjau Karya" class="w-full max-h-[70vh] object-cover">
+            <div class="p-6 bg-gradient-to-r from-neutral-950 to-emerald-950 text-white">
+                <span id="lightbox-badge" class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 mb-2"></span>
+                <h3 id="lightbox-title" class="text-xl font-bold"></h3>
+                <p id="lightbox-desc" class="text-sm text-gray-300 mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT INTERAKTIF -->
+    <script>
+        // 1. Tahun Otomatis di Footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 2. Pengaturan Mode Gelap & Mode Terang (Dark / Light Mode)
+        const htmlEl = document.documentElement;
+        const bodyEl = document.body;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeLabel = document.getElementById('theme-label');
+
+        function applyTheme(theme) {
+            if (theme === 'light') {
+                htmlEl.classList.remove('dark');
+                bodyEl.classList.remove('dark-theme');
+                bodyEl.classList.add('light-theme');
+                themeIcon.className = 'fa-solid fa-moon text-base';
+                themeLabel.textContent = 'Mode Gelap';
+            } else {
+                htmlEl.classList.add('dark');
+                bodyEl.classList.remove('light-theme');
+                bodyEl.classList.add('dark-theme');
+                themeIcon.className = 'fa-solid fa-sun text-base';
+                themeLabel.textContent = 'Mode Terang';
+            }
+            localStorage.setItem('jofa_portfolio_theme', theme);
+        }
+
+        // Cek preferensi tersimpan atau default ke dark mode (hitam-hijau estetik)
+        const savedTheme = localStorage.getItem('jofa_portfolio_theme') || 'dark';
+        applyTheme(savedTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlEl.classList.contains('dark') ? 'dark' : 'light';
+            applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+
+        // 3. Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // 4. Animasi Efek Mengetik (Typing Effect) pada Hero
+        const roles = [
+            "Web Developer & Coding Enthusiast",
+            "Spesialis Troubleshooting Komputer",
+            "Animator & Kreator Visual",
+            "Pembelajar Psikologi & Pesepeda"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typing-text');
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 40 : 85;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 2000; // Jeda setelah selesai mengetik
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+
+            setTimeout(typeEffect, speed);
+        }
+        document.addEventListener('DOMContentLoaded', typeEffect);
+
+        // 5. Animasi Scroll Reveal
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // 6. Filter Kategori Galeri
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset style tombol
+                filterBtns.forEach(b => {
+                    b.classList.remove('btn-emerald-gradient', 'text-white', 'shadow-md');
+                    b.classList.add('glass-card');
+                });
+                // Aktifkan tombol yang diklik
+                btn.classList.remove('glass-card');
+                btn.classList.add('btn-emerald-gradient', 'text-white', 'shadow-md');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                        setTimeout(() => item.classList.add('active'), 50);
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 7. Lightbox Modal Galeri
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxBadge = document.getElementById('lightbox-badge');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+
+        function openLightbox(card) {
+            const img = card.querySelector('img');
+            const badge = card.querySelector('span').textContent.trim();
+            const title = card.querySelector('h3').textContent;
+            const desc = card.querySelector('p').textContent;
+
+            lightboxImg.src = img.src;
+            lightboxBadge.textContent = badge;
+            lightboxTitle.textContent = title;
+            lightboxDesc.textContent = desc;
+
+            lightboxModal.classList.remove('hidden');
+            lightboxModal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            lightboxModal.classList.remove('flex');
+        }
+
+        // Tutup lightbox dengan tombol Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // 8. Fungsi Salin Teks ke Clipboard + Notifikasi Toast
+        function copyText(text, message) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(message);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // 9. Formulir Kirim Langsung ke WhatsApp Jofa (085606285586)
+        document.getElementById('whatsapp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const topic = document.getElementById('service-topic').value;
+            const msg = document.getElementById('sender-message').value.trim();
+
+            const phone = '6285606285586';
+            const text = `Halo *Jofa Aditya Pranata*,%0A%0ASaya *${encodeURIComponent(name)}* ingin menghubungi Anda terkait:%0A*Topik:* ${encodeURIComponent(topic)}%0A*Pesan:* ${encodeURIComponent(msg)}`;
+            
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank', 'noopener,noreferrer');
+            showToast('Membuka WhatsApp untuk mengirim pesan...');
+        });
+
+        // 10. Animasi Latar Belakang Partikel Jaringan Hijau Estetik
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.6;
+                this.vy = (Math.random() - 0.5) * 0.6;
+                this.radius = Math.random() * 2 + 1;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(16, 185, 129, 0.5)';
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor(window.innerWidth / 22), 55);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(16, 185, 129, ${0.15 * (1 - dist / 130)})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.onload = function() {
+            initParticles();
+            animateParticles();
+        };
+    </script>
+</body>
+</html>
